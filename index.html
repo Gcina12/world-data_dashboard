@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>My Project</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="style.css">
+        <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    </head>
+    <body>
+
+        <div class="background">
+            <span class="ball"></span>
+            <span class="ball"></span>
+            <span class="ball"></span>
+            <span class="ball"></span>
+            <span class="ball"></span>
+            <span class="ball"></span>
+            <span class="ball"></span>
+            <span class="ball"></span>
+        </div>
+
+        <div class="content">
+
+            <header>
+                <h1>My Project</h1>
+                <p>Welcome to my project! This is a simple web application that displays data and charts.</p>
+            </header>
+
+            <section id="country-select">
+                <label for="countryDropdown">Choose a country:</label>
+                <select id="countryDropdown">
+                    <option value="DE">Germany</option>
+                    <option value="ZA">South Africa</option>
+                    <option value="US">United States</option>
+                    <option value="BR">Brazil</option>
+                    <option value="IN">India</option>
+                    <option value="JP">Japan</option>
+                    <option value="NG">Nigeria</option>
+                    <option value="AU">Australia</option>
+                    <option value="FR">France</option>
+                    <option value="EG">Egypt</option>
+                    <option value="KE">Kenya</option>
+                </select>
+            </section>
+
+            <main>
+                <section id="status">
+
+                </section>
+                <section id="charts">
+                    <div class="chart-card">
+                        <h3>Population Growth</h3>
+                        <canvas id="populationChart"></canvas>
+                    </div>
+                    <div class="chart-card">
+                        <h3>GDP per Capita</h3>
+                        <canvas id="gdpChart"></canvas>
+                    </div>
+                    <div class="chart-card">
+                        <h3>Life Expectancy at birth</h3>
+                        <canvas id="lifeExpectancyChart"></canvas>
+                    </div>
+                </section>
+            </main>
+
+            <footer>
+                <p>Data sourced from the <a href="https://data.worldbank.org/" target="_blank">World Bank Open Data</a> API.</p>
+            </footer>
+
+        </div>
+
+        <script src="script.js"></script>
+    </body>
+</html>

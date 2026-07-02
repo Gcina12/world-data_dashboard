@@ -1,0 +1,226 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Poppins', Arial, sans-serif;
+    color: #333;
+    line-height: 1.5;
+    overflow-x: hidden;
+}
+
+/* ---------- Animated ball background ---------- */
+.background {
+    position: fixed;
+    width: 100vw;
+    height: 100vh;
+    top: 0;
+    left: 0;
+    background: #4CB8B6;
+    overflow: hidden;
+    z-index: -1;
+}
+
+@keyframes move {
+    100% {
+        transform: translate3d(0, 0, 1px) rotate(360deg);
+    }
+}
+
+.ball {
+    position: absolute;
+    width: 20vmin;
+    height: 20vmin;
+    border-radius: 50%;
+    backface-visibility: hidden;
+    animation: move linear infinite;
+}
+
+.ball:nth-child(odd) {
+    color: #006D5B;
+}
+
+.ball:nth-child(even) {
+    color: #FF6F61;
+}
+
+.ball:nth-child(1) {
+    top: 77%;
+    left: 88%;
+    animation-duration: 40s;
+    animation-delay: -3s;
+    transform-origin: 16vw -2vh;
+    box-shadow: 40vmin 0 5.703076368487546vmin currentColor;
+}
+.ball:nth-child(2) {
+    top: 42%;
+    left: 2%;
+    animation-duration: 53s;
+    animation-delay: -29s;
+    transform-origin: -19vw 21vh;
+    box-shadow: -40vmin 0 5.17594621519026vmin currentColor;
+}
+.ball:nth-child(3) {
+    top: 28%;
+    left: 18%;
+    animation-duration: 49s;
+    animation-delay: -8s;
+    transform-origin: -22vw 3vh;
+    box-shadow: 40vmin 0 5.248179047256236vmin currentColor;
+}
+.ball:nth-child(4) {
+    top: 50%;
+    left: 79%;
+    animation-duration: 26s;
+    animation-delay: -21s;
+    transform-origin: -17vw -6vh;
+    box-shadow: 40vmin 0 5.279749632220298vmin currentColor;
+}
+.ball:nth-child(5) {
+    top: 46%;
+    left: 15%;
+    animation-duration: 36s;
+    animation-delay: -40s;
+    transform-origin: 4vw 0vh;
+    box-shadow: -40vmin 0 5.964309466052033vmin currentColor;
+}
+.ball:nth-child(6) {
+    top: 77%;
+    left: 16%;
+    animation-duration: 31s;
+    animation-delay: -10s;
+    transform-origin: 18vw 4vh;
+    box-shadow: 40vmin 0 5.178483653434181vmin currentColor;
+}
+.ball:nth-child(7) {
+    top: 22%;
+    left: 17%;
+    animation-duration: 55s;
+    animation-delay: -6s;
+    transform-origin: 1vw -23vh;
+    box-shadow: -40vmin 0 5.703026794398318vmin currentColor;
+}
+.ball:nth-child(8) {
+    top: 41%;
+    left: 47%;
+    animation-duration: 43s;
+    animation-delay: -28s;
+    transform-origin: 25vw -3vh;
+    box-shadow: 40vmin 0 5.196265905749415vmin currentColor;
+}
+
+/* ---------- Foreground content ---------- */
+.content {
+    position: relative;
+    z-index: 1;
+}
+
+header {
+    text-align: center;
+    padding: 40px 20px;
+    background: rgba(0, 109, 91, 0.85);
+    color: #ffffff;
+    backdrop-filter: blur(4px);
+}
+
+header h1 {
+    font-weight: 700;
+    font-size: 2.2rem;
+    margin-bottom: 8px;
+}
+
+header p {
+    font-weight: 400;
+    opacity: 0.9;
+}
+
+#country-select {
+    text-align: center;
+    padding: 15px;
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(4px);
+}
+
+#country-select label {
+    margin-right: 10px;
+    font-weight: 600;
+    color: #006D5B;
+}
+
+#country-select select {
+    padding: 8px 12px;
+    border-radius: 6px;
+    border: 1px solid #4CB8B6;
+    font-family: 'Poppins', Arial, sans-serif;
+    font-size: 0.95rem;
+    cursor: pointer;
+    color: #333;
+}
+
+#status {
+    text-align: center;
+    padding: 15px;
+    font-weight: bold;
+}
+
+#status.error {
+    color: #FF6F61;
+    background: rgba(255, 255, 255, 0.85);
+}
+
+#status.loading {
+    color: #006D5B;
+    background: rgba(255, 255, 255, 0.85);
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    background: rgba(0, 109, 91, 0.85);
+    color: #ffffff;
+    margin-top: 20px;
+    backdrop-filter: blur(4px);
+}
+
+footer a {
+    color: #ffffff;
+}
+
+#charts {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+    padding: 20px;
+}
+
+.chart-card {
+    flex: 1 1 400px;
+    max-width: 500px;
+    background: rgba(255, 255, 255, 0.92);
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    border-top: 4px solid #FF6F61;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    backdrop-filter: blur(4px);
+}
+
+.chart-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.3);
+}
+
+.chart-card h3 {
+    text-align: center;
+    margin-bottom: 10px;
+    font-weight: 600;
+    color: #006D5B;
+}
+
+canvas {
+    max-width: 100%;
+    height: 380px !important;
+}
